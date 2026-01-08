@@ -83,6 +83,42 @@ const pages: Page[] = [
     status: 'live',
     category: 'results',
     icon: ShoppingCart
+  },
+  {
+    id: '7',
+    title: 'Reversal Protocol VSL',
+    path: '/reversal-protocol',
+    description: 'VSL page for Moderate Risk segment (Reversal Protocol)',
+    status: 'live',
+    category: 'results',
+    icon: ShoppingCart
+  },
+  {
+    id: '8',
+    title: 'Recovery Protocol VSL',
+    path: '/recovery-protocol',
+    description: 'VSL page for High Risk segment (Recovery Protocol)',
+    status: 'live',
+    category: 'results',
+    icon: ShoppingCart
+  },
+  {
+    id: '9',
+    title: 'Intensive Rescue Protocol VSL',
+    path: '/intensive-rescue-protocol',
+    description: 'VSL page for Critical Risk segment (Intensive Rescue Protocol)',
+    status: 'live',
+    category: 'results',
+    icon: ShoppingCart
+  },
+  {
+    id: '10',
+    title: 'Optimal Range VSL',
+    path: '/optimal-range',
+    description: 'VSL page for Optimal Health segment (Optimal Range)',
+    status: 'live',
+    category: 'results',
+    icon: ShoppingCart
   }
 ]
 
@@ -271,9 +307,20 @@ function NavigationContent() {
                   </Link>
                   <Link 
                     href={`/results-protocol?segment=${seg.segment}`}
-                    className={`block w-full py-2 px-4 rounded-lg bg-${seg.color}-50 border border-${seg.color}-200 text-${seg.color}-700 font-semibold hover:bg-${seg.color}-100 transition-all text-sm text-center no-underline`}
+                    className={`block w-full py-2 px-4 rounded-lg bg-${seg.color}-50 border border-${seg.color}-200 text-${seg.color}-700 font-semibold hover:bg-${seg.color}-100 transition-all text-sm text-center no-underline mb-2`}
                   >
-                    💰 Protocol/Sales Page
+                    💰 Protocol/Sales Page (Old)
+                  </Link>
+                  <Link 
+                    href={
+                      seg.segment === 'moderate' ? '/reversal-protocol' :
+                      seg.segment === 'high' ? '/recovery-protocol' :
+                      seg.segment === 'veryHigh' ? '/intensive-rescue-protocol' :
+                      '/optimal-range'
+                    }
+                    className={`block w-full py-2 px-4 rounded-lg bg-${seg.color}-100 text-${seg.color}-700 font-semibold hover:bg-${seg.color}-200 transition-all text-sm text-center no-underline`}
+                  >
+                    🎬 VSL Page (New)
                   </Link>
                 </div>
               </motion.div>

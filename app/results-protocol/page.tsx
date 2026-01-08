@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect, Suspense, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useQuizStore } from '@/store/quizStore'
@@ -110,6 +110,9 @@ function ResultsProtocolContent() {
   
   const [showCTA, setShowCTA] = useState(false)
   const [openFAQ, setOpenFAQ] = useState<number | null>(null)
+  const videoRef = useRef<HTMLDivElement>(null)
+  const videoRef2 = useRef<HTMLDivElement>(null)
+  const videoRef3 = useRef<HTMLDivElement>(null)
 
   // Check for segment query param (for preview/testing)
   const segmentParam = searchParams?.get('segment') as Segment | null
@@ -147,6 +150,81 @@ function ResultsProtocolContent() {
     }, 3000)
     
     return () => clearTimeout(timer)
+  }, [])
+
+  // Carregar primeiro vídeo do Vturb
+  useEffect(() => {
+    if (videoRef.current && !videoRef.current.querySelector('vturb-smartplayer')) {
+      // Criar elemento do player
+      const player = document.createElement('vturb-smartplayer')
+      player.setAttribute('id', 'vid-696002e7b6d47b63694863c1')
+      player.setAttribute('style', 'display: block; margin: 0 auto; width: 100%; height: 100%;')
+      
+      videoRef.current.appendChild(player)
+
+      // Carregar script do player
+      const script = document.createElement('script')
+      script.src = 'https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/696002e7b6d47b63694863c1/v4/player.js'
+      script.async = true
+      document.head.appendChild(script)
+
+      return () => {
+        // Cleanup se necessário
+        if (videoRef.current && player.parentNode) {
+          videoRef.current.removeChild(player)
+        }
+      }
+    }
+  }, [])
+
+  // Carregar segundo vídeo do Vturb
+  useEffect(() => {
+    if (videoRef2.current && !videoRef2.current.querySelector('vturb-smartplayer')) {
+      // Criar elemento do player
+      const player = document.createElement('vturb-smartplayer')
+      player.setAttribute('id', 'vid-695fa365e9321dd80f621c8b')
+      player.setAttribute('style', 'display: block; margin: 0 auto; width: 100%; height: 100%;')
+      
+      videoRef2.current.appendChild(player)
+
+      // Carregar script do player
+      const script = document.createElement('script')
+      script.src = 'https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695fa365e9321dd80f621c8b/v4/player.js'
+      script.async = true
+      document.head.appendChild(script)
+
+      return () => {
+        // Cleanup se necessário
+        if (videoRef2.current && player.parentNode) {
+          videoRef2.current.removeChild(player)
+        }
+      }
+    }
+  }, [])
+
+  // Carregar terceiro vídeo do Vturb
+  useEffect(() => {
+    if (videoRef3.current && !videoRef3.current.querySelector('vturb-smartplayer')) {
+      // Criar elemento do player
+      const player = document.createElement('vturb-smartplayer')
+      player.setAttribute('id', 'vid-695fa38eda723d6f868482b9')
+      player.setAttribute('style', 'display: block; margin: 0 auto; width: 100%; height: 100%;')
+      
+      videoRef3.current.appendChild(player)
+
+      // Carregar script do player
+      const script = document.createElement('script')
+      script.src = 'https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695fa38eda723d6f868482b9/v4/player.js'
+      script.async = true
+      document.head.appendChild(script)
+
+      return () => {
+        // Cleanup se necessário
+        if (videoRef3.current && player.parentNode) {
+          videoRef3.current.removeChild(player)
+        }
+      }
+    }
   }, [])
 
   return (
@@ -316,6 +394,17 @@ function ResultsProtocolContent() {
             className="wellness-card p-6 relative"
           >
             <div className="text-center mb-6">
+              <div className="mb-4 flex justify-center items-center min-h-[192px] bg-transparent">
+                <img 
+                  src="/images/product-1-bottle.png"
+                  alt="Nuvion NAD+ Booster - 1 Bottle"
+                  className="max-h-48 w-auto object-contain"
+                  style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+                  onError={(e) => {
+                    console.error('Erro ao carregar imagem:', e.currentTarget.src);
+                  }}
+                />
+              </div>
               <p className="text-sm text-[#6B636D] mb-2">1 Bottle</p>
               <p className="text-4xl wellness-heading mb-1">$59</p>
               <p className="text-sm text-[#9B8FA3]">+ Shipping</p>
@@ -358,6 +447,17 @@ function ResultsProtocolContent() {
             </div>
             
             <div className="text-center mb-6">
+              <div className="mb-4 flex justify-center items-center min-h-[192px] bg-transparent">
+                <img 
+                  src="/images/product-2-bottles.png"
+                  alt="Nuvion NAD+ Booster - 2 Bottles"
+                  className="max-h-48 w-auto object-contain"
+                  style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+                  onError={(e) => {
+                    console.error('Erro ao carregar imagem:', e.currentTarget.src);
+                  }}
+                />
+              </div>
               <p className="text-sm text-[#6B636D] mb-2">2 Bottles</p>
               <div className="flex items-center justify-center gap-2 mb-1">
                 <span className="text-2xl text-gray-400 line-through">$118</span>
@@ -409,6 +509,17 @@ function ResultsProtocolContent() {
             </div>
             
             <div className="text-center mb-6">
+              <div className="mb-4 flex justify-center items-center min-h-[192px] bg-transparent">
+                <img 
+                  src="/images/product-3-bottles.png"
+                  alt="Nuvion NAD+ Booster - 3 Bottles"
+                  className="max-h-48 w-auto object-contain"
+                  style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
+                  onError={(e) => {
+                    console.error('Erro ao carregar imagem:', e.currentTarget.src);
+                  }}
+                />
+              </div>
               <p className="text-sm text-[#6B636D] mb-2">3 Bottles</p>
               <div className="flex items-center justify-center gap-2 mb-1">
                 <span className="text-2xl text-gray-400 line-through">$177</span>
@@ -490,12 +601,48 @@ function ResultsProtocolContent() {
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { title: 'Metabolic Acceleration Guide', value: '$67' },
-              { title: 'Vascular Health Protocol', value: '$59' },
-              { title: 'Sleep Stabilization Method', value: '$49' },
-              { title: '20 Energy Hacks', value: '$39' },
-              { title: 'Zero Water Retention Guide', value: '$47' },
-              { title: 'Glycemic Balance Blueprint', value: '$99' }
+              { 
+                title: 'Metabolic Acceleration Guide', 
+                value: '$67', 
+                gradient: 'from-purple-600 via-purple-500 to-pink-500',
+                subtitle: 'Boost Your Metabolism',
+                icon: '⚡'
+              },
+              { 
+                title: 'Vascular Health Protocol', 
+                value: '$59', 
+                gradient: 'from-blue-600 via-indigo-500 to-blue-400',
+                subtitle: 'Heart & Circulation',
+                icon: '❤️'
+              },
+              { 
+                title: 'Sleep Stabilization Method', 
+                value: '$49', 
+                gradient: 'from-teal-600 via-cyan-500 to-teal-400',
+                subtitle: 'Restorative Sleep',
+                icon: '🌙'
+              },
+              { 
+                title: '20 Energy Hacks', 
+                value: '$39', 
+                gradient: 'from-amber-600 via-orange-500 to-amber-400',
+                subtitle: 'Instant Energy Boost',
+                icon: '💪'
+              },
+              { 
+                title: 'Zero Water Retention Guide', 
+                value: '$47', 
+                gradient: 'from-emerald-600 via-teal-500 to-emerald-400',
+                subtitle: 'Natural Detox',
+                icon: '💧'
+              },
+              { 
+                title: 'Glycemic Balance Blueprint', 
+                value: '$99', 
+                gradient: 'from-rose-600 via-pink-500 to-rose-400',
+                subtitle: 'Blood Sugar Control',
+                icon: '🍯'
+              }
             ].map((bonus, index) => (
               <motion.div
                 key={index}
@@ -505,14 +652,126 @@ function ResultsProtocolContent() {
                 transition={{ delay: index * 0.1 }}
                 className="wellness-card p-6"
               >
-                <div className="aspect-[3/4] bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg mb-4 flex items-center justify-center">
-                  <Award className="w-12 h-12 text-[#9B89C7]" />
-                </div>
+                {index === 0 ? (
+                  // Real image for Bonus 1
+                  <div className="aspect-[3/4] rounded-lg mb-4 shadow-2xl relative overflow-hidden">
+                    <img 
+                      src="/images/bonus-1-metabolic-acceleration.png"
+                      alt={bonus.title}
+                      className="w-full h-full object-cover"
+                      style={{ display: 'block' }}
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem do bônus:', e.currentTarget.src);
+                      }}
+                    />
+                  </div>
+                ) : index === 1 ? (
+                  // Real image for Bonus 2
+                  <div className="aspect-[3/4] rounded-lg mb-4 shadow-2xl relative overflow-hidden">
+                    <img 
+                      src="/images/bonus-2-vascular-health.png"
+                      alt={bonus.title}
+                      className="w-full h-full object-cover"
+                      style={{ display: 'block' }}
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem do bônus:', e.currentTarget.src);
+                      }}
+                    />
+                  </div>
+                ) : index === 2 ? (
+                  // Real image for Bonus 3
+                  <div className="aspect-[3/4] rounded-lg mb-4 shadow-2xl relative overflow-hidden">
+                    <img 
+                      src="/images/bonus-3-sleep-stabilization.png"
+                      alt={bonus.title}
+                      className="w-full h-full object-cover"
+                      style={{ display: 'block' }}
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem do bônus:', e.currentTarget.src);
+                      }}
+                    />
+                  </div>
+                ) : index === 3 ? (
+                  // Real image for Bonus 4
+                  <div className="aspect-[3/4] rounded-lg mb-4 shadow-2xl relative overflow-hidden">
+                    <img 
+                      src="/images/bonus-4-20-energy-hacks.png"
+                      alt={bonus.title}
+                      className="w-full h-full object-cover"
+                      style={{ display: 'block' }}
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem do bônus:', e.currentTarget.src);
+                      }}
+                    />
+                  </div>
+                ) : index === 4 ? (
+                  // Real image for Bonus 5
+                  <div className="aspect-[3/4] rounded-lg mb-4 shadow-2xl relative overflow-hidden">
+                    <img 
+                      src="/images/bonus-5-zero-water-retention.png"
+                      alt={bonus.title}
+                      className="w-full h-full object-cover"
+                      style={{ display: 'block' }}
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem do bônus:', e.currentTarget.src);
+                      }}
+                    />
+                  </div>
+                ) : index === 5 ? (
+                  // Real image for Bonus 6
+                  <div className="aspect-[3/4] rounded-lg mb-4 shadow-2xl relative overflow-hidden">
+                    <img 
+                      src="/images/bonus-6-glycemic-balance.png"
+                      alt={bonus.title}
+                      className="w-full h-full object-cover"
+                      style={{ display: 'block' }}
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem do bônus:', e.currentTarget.src);
+                      }}
+                    />
+                  </div>
+                ) : (
+                  // CSS design for other bonuses
+                  <div className={`aspect-[3/4] bg-gradient-to-br ${bonus.gradient} rounded-lg mb-4 shadow-2xl relative overflow-hidden border-2 border-white/20`} style={{ 
+                    background: `linear-gradient(135deg, var(--tw-gradient-stops))`,
+                    boxShadow: '0 20px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.2)'
+                  }}>
+                    {/* Decorative Pattern */}
+                    <div className="absolute inset-0 opacity-10">
+                      <div className="absolute top-0 left-0 w-full h-full" style={{
+                        backgroundImage: 'radial-gradient(circle at 20% 30%, white 1px, transparent 1px)',
+                        backgroundSize: '30px 30px'
+                      }} />
+                    </div>
+                    
+                    {/* Content */}
+                    <div className="relative z-10 h-full flex flex-col justify-between p-6 text-white">
+                      {/* Top Section */}
+                      <div>
+                        <div className="text-5xl mb-3">{bonus.icon}</div>
+                        <div className="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-90">E-BOOK</div>
+                      </div>
+                      
+                      {/* Bottom Section */}
+                      <div>
+                        <h4 className="text-lg font-bold leading-tight mb-1 drop-shadow-lg" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.3)' }}>
+                          {bonus.title.split(' ').slice(0, 2).join(' ')}
+                        </h4>
+                        <p className="text-xs opacity-90 font-medium mb-3">{bonus.subtitle}</p>
+                        <div className="text-[9px] uppercase tracking-wider opacity-75">Digital Guide</div>
+                      </div>
+                    </div>
+                    
+                    {/* Shine Effect */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none" />
+                  </div>
+                )}
                 <h3 className="font-semibold text-[#2A2328] mb-2 text-sm">
                   Bonus #{index + 1}: {bonus.title}
                 </h3>
-                <p className="text-xs text-[#D75679] font-bold">
-                  Value: {bonus.value}
+                <p className="text-xs">
+                  <span className="text-gray-400 line-through mr-2">Value: {bonus.value}</span>
+                  <span className="text-emerald-600 font-bold">FREE</span>
                 </p>
               </motion.div>
             ))}
@@ -528,26 +787,47 @@ function ResultsProtocolContent() {
           </h2>
           
           <div className="grid md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="wellness-card p-1"
-              >
-                <div className="relative aspect-[9/16] bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Play className="w-16 h-16 text-white/80" />
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <p className="text-sm font-semibold">Sarah, 47</p>
-                    <p className="text-xs opacity-80">"Lost 18 pounds in 3 months"</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+            {/* Primeiro Depoimento em Vídeo - Vturb */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="wellness-card p-1"
+            >
+              <div 
+                ref={videoRef}
+                className="relative aspect-[9/16] rounded-xl overflow-hidden bg-black"
+              />
+            </motion.div>
+
+            {/* Segundo Depoimento em Vídeo - Vturb */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="wellness-card p-1"
+            >
+              <div 
+                ref={videoRef2}
+                className="relative aspect-[9/16] rounded-xl overflow-hidden bg-black"
+              />
+            </motion.div>
+
+            {/* Terceiro Depoimento em Vídeo - Vturb */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="wellness-card p-1"
+            >
+              <div 
+                ref={videoRef3}
+                className="relative aspect-[9/16] rounded-xl overflow-hidden bg-black"
+              />
+            </motion.div>
           </div>
         </div>
 

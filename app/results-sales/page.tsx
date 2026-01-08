@@ -186,9 +186,20 @@ function ResultsSalesContent() {
   const handleAccessProtocol = () => {
     trackCTAClick('Access Protocol - Results Sales', '/results-sales')
     setIsLoading(true)
+    
+    // Map segment to VSL page
+    const vslPageMap: Record<Segment, string> = {
+      moderate: '/reversal-protocol',
+      high: '/recovery-protocol',
+      veryHigh: '/intensive-rescue-protocol',
+      optimal: '/optimal-range'
+    }
+    
+    const targetPage = vslPageMap[segment] || '/results-protocol'
+    
     // Simulate loading for 2 seconds
     setTimeout(() => {
-      router.push('/results-protocol')
+      router.push(targetPage)
     }, 2000)
   }
 

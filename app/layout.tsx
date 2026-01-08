@@ -24,6 +24,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Vturb Smart Player Preload - Otimização de carregamento */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);`
+          }}
+        />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/696002e7b6d47b63694863c1/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695fa365e9321dd80f621c8b/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695fa38eda723d6f868482b9/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695d4e458990e4119b49cda8/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695d4e298990e4119b49cd7e/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695d4df3e9321dd80f5f7883/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/players/695d4e0f8990e4119b49cd48/v4/player.js" as="script" />
+        <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script" />
+        <link rel="preload" href="https://cdn.converteai.net/267e8a8b-41fc-4db2-b53c-91040057384c/695fa368babb3c83680c3b24/main.m3u8" as="fetch" />
+        <link rel="dns-prefetch" href="https://cdn.converteai.net" />
+        <link rel="dns-prefetch" href="https://scripts.converteai.net" />
+        <link rel="dns-prefetch" href="https://images.converteai.net" />
+        <link rel="dns-prefetch" href="https://api.vturb.com.br" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
